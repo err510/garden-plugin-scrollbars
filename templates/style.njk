@@ -1,11 +1,11 @@
-{% if settings.dgNoThemeScrollbars !== true %}
+{% if settings.dgNoScrollbars !== true %}
 {% set mode = pluginSettings.visibility | default("hidden") %}
 <style>
-  /* Theme Scrollbars v2.0.0
-     https://github.com/err510/garden-plugin-theme-scrollbars
+  /* Scrollbars v2.1.0
+     https://github.com/err510/garden-plugin-scrollbars
      Default: no scrollbar drawn, no gutter reserved. Wheel, trackpad, touch
      and keyboard scrolling keep working exactly as before.
-     Opt a single note out with "dgNoThemeScrollbars: true" in frontmatter. */
+     Opt a single note out with "dgNoScrollbars: true" in frontmatter. */
 
   :root {
     --dg-scroll-size: 10px;

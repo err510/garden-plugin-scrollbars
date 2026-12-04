@@ -1,8 +1,8 @@
 {
-  "id": "theme-scrollbars",
-  "name": "Theme Scrollbars",
-  "version": "2.0.0",
-  "description": "Hides the garden's scrollbars by default and draws them in the theme's own colours when enabled. No reserved gutter.",
+  "id": "scrollbars",
+  "name": "Scrollbars",
+  "version": "2.1.0",
+  "description": "Sets the garden's scrollbar state: hidden, shown on hover, or always visible. The right column scrolls on a single bar.",
   "author": "err510",
   "slots": {
     "common.head": "templates/style.njk"
@@ -11,11 +11,11 @@
     {
       "key": "visibility",
       "name": "When to show scrollbars",
-      "description": "hidden draws no scrollbar and reserves no space (default). hover shows a themed bar only while the pointer is inside the pane. always keeps a themed bar visible.",
+      "description": "hidden draws no scrollbar (default). hover shows one while the pointer is inside the pane. always keeps it visible.",
       "type": "select",
       "options": ["hidden", "hover", "always"],
       "default": "hidden"
     }
   ],
-  "noteSettings": ["dgNoThemeScrollbars"]
+  "noteSettings": ["dgNoScrollbars"]
 }

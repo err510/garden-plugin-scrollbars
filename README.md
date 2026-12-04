@@ -1,4 +1,4 @@
-# Theme Scrollbars
+# Scrollbars
 
 Sets what the garden's scrollbars do — hidden by default, shown on hover, or always visible.
 
@@ -13,7 +13,7 @@ A plugin for [Digital Garden](https://github.com/oleeskild/digitalgarden) sites.
 
 ## Install
 
-Paste this repo's URL into **Settings → Digital Garden → Plugins → Install from GitHub** in Obsidian, or copy this folder into `src/plugins/theme-scrollbars/` in your garden repo.
+Paste this repo's URL into **Settings → Digital Garden → Plugins → Install from GitHub** in Obsidian, or copy this folder into `src/plugins/scrollbars/` in your garden repo.
 
 ## Settings
 
@@ -27,7 +27,7 @@ Paste this repo's URL into **Settings → Digital Garden → Plugins → Install
 
 ```yaml
 ---
-dgNoThemeScrollbars: true
+dgNoScrollbars: true
 ---
 ```
 
