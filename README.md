@@ -6,6 +6,11 @@ A plugin for [Digital Garden](https://github.com/oleeskild/digitalgarden) sites.
 
 ![screenshot](screenshot.gif)
 
+## What it does
+
+- Sets the scrollbar state for the file tree, table of contents, sidebar, backlinks and search panels.
+- The right column — local graph, table of contents and backlinks — scrolls on one bar instead of three.
+
 ## Install
 
 Paste this repo's URL into **Settings → Digital Garden → Plugins → Install from GitHub** in Obsidian, or copy this folder into `src/plugins/theme-scrollbars/` in your garden repo.
