@@ -1,16 +1,14 @@
 {% if settings.dgNoThemeScrollbars !== true %}
 {% set mode = pluginSettings.visibility | default("hidden") %}
-{% set scrollWidth = pluginSettings.thickness | int(10) %}
-{% set activeColor = "var(--text-muted, #666)" if pluginSettings.accentOnDrag === false else "var(--text-accent, #4b7a43)" %}
 <style>
-  /* Theme Scrollbars v1.4.0
+  /* Theme Scrollbars v2.0.0
      https://github.com/err510/garden-plugin-theme-scrollbars
      Default: no scrollbar drawn, no gutter reserved. Wheel, trackpad, touch
      and keyboard scrolling keep working exactly as before.
      Opt a single note out with "dgNoThemeScrollbars: true" in frontmatter. */
 
   :root {
-    --dg-scroll-size: {{ scrollWidth }}px;
+    --dg-scroll-size: 10px;
     /* Barely a shade off the pane behind it: the theme's own border colour,
        softened. On a light theme that reads as slightly darker; on a dark
        theme it has to read as slightly lighter, or it would not be visible. */
@@ -18,7 +16,6 @@
     --dg-scroll-thumb: color-mix(in srgb, var(--background-modifier-border, #ccc) 80%, transparent);
     /* Hover steps one notch further, still without shouting. */
     --dg-scroll-thumb-hover: color-mix(in srgb, var(--text-faint, #888) 55%, transparent);
-    --dg-scroll-thumb-active: {{ activeColor | safe }};
   }
 
   /* ------------------------------------------------------------------
@@ -259,23 +256,6 @@
     .table-wrapper::-webkit-scrollbar-thumb:hover,
     .canvas-node-content::-webkit-scrollbar-thumb:hover {
       background-color: var(--dg-scroll-thumb-hover);
-    }
-
-    .filetree-wrapper *::-webkit-scrollbar-thumb:active,
-    .filetree *::-webkit-scrollbar-thumb:active,
-    .sidebar::-webkit-scrollbar-thumb:active,
-    .sidebar-container::-webkit-scrollbar-thumb:active,
-    .toc::-webkit-scrollbar-thumb:active,
-    .toc-container::-webkit-scrollbar-thumb:active,
-    .backlinks::-webkit-scrollbar-thumb:active,
-    .backlink-list::-webkit-scrollbar-thumb:active,
-    .search-container::-webkit-scrollbar-thumb:active,
-    .search-results-panel::-webkit-scrollbar-thumb:active,
-    .search-preview-panel::-webkit-scrollbar-thumb:active,
-    pre::-webkit-scrollbar-thumb:active,
-    .table-wrapper::-webkit-scrollbar-thumb:active,
-    .canvas-node-content::-webkit-scrollbar-thumb:active {
-      background-color: var(--dg-scroll-thumb-active);
     }
 
     {% if mode === "hover" %}

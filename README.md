@@ -24,17 +24,17 @@ git add . && git commit -m "Install theme-scrollbars" && git push
 
 ## Settings
 
+One setting.
+
 | Key | Name | Default |
 | --- | --- | --- |
 | `visibility` | When to show scrollbars: `hidden` / `hover` / `always` | `hidden` |
-| `thickness` | Scrollbar width (px), used when shown | `10` |
-| `accentOnDrag` | Accent colour while dragging | `true` |
 
 - **`hidden`** — nothing is drawn and no space is reserved. Scrollbars are gone, scrolling is not.
 - **`hover`** — invisible at rest, themed bar appears while the pointer is inside the pane. Closest to the macOS overlay feel, but on platforms with classic scrollbars a thin strip stays reserved.
 - **`always`** — a themed bar is visible all the time.
 
-There is no `scrollbar-gutter` option: this plugin never reserves space.
+Width is fixed at 10px and there is no `scrollbar-gutter` option: this plugin never reserves space. If you want a different thickness, override the variable in your own CSS (`--dg-scroll-size`), no setting needed.
 
 ## Per-note switch
 
@@ -58,7 +58,7 @@ The file tree is targeted through `.filetree-wrapper` and every descendant (plus
 - `hidden`: `scrollbar-width: none` plus `::-webkit-scrollbar { display: none }`, scoped to those panes — the page's own scrollbar is left alone.
 - `hover` / `always`: `scrollbar-width: thin` + `scrollbar-color`, for Firefox, Chrome 121+ and Safari 18.2+, with a `::-webkit-scrollbar` block behind `@supports not (scrollbar-color: red red)` for older engines. That path draws a rounded, inset thumb.
 
-Colour comes from the theme's own variables, so it follows light/dark mode and community themes without extra configuration. The thumb sits at the theme's border colour, softened: barely a shade off the pane behind it rather than a grey bar laid over the page. Hover steps one notch further; dragging uses the accent colour.
+Colour comes from the theme's own variables, so it follows light/dark mode and community themes without extra configuration. The thumb sits at the theme's border colour, softened: barely a shade off the pane behind it rather than a grey bar laid over the page. Hover steps one notch further.
 
 Scroll chaining is contained on the two real scrollers — the right column and the file tree — so neither drags the whole page with it when you hit its end. It is deliberately *not* set on the panes inside them: a pane that cannot scroll but still counts as a scroll container swallows the wheel at its own edge, which is what makes a TOC feel dead under the pointer.
 
@@ -72,6 +72,7 @@ Install row → **Uninstall**, or delete `src/plugins/theme-scrollbars/`. The pl
 
 ## Changelog
 
+- **2.0.0** — settings cut back to one. The width and accent-while-dragging options are gone; width is fixed at 10px and the bar no longer changes colour while dragged.
 - **1.4.0** — the wheel works everywhere over the right column. `overscroll-behavior: contain` is now only on the column and the file tree; the panes inside never scroll, so none of them can trap the wheel. The TOC and backlinks are flattened at every width, not just on desktop, which also fixes the 1001–1400px case where the template's own sidebar nesting differs.
 - **1.3.0** — the right column scrolls as one list. `.sidebar` becomes the scroller and every nested pane (`sidebar-container`, `toc`, `toc-container`, `backlinks`, `backlink-list`) is flattened, so the table of contents no longer keeps a bar of its own. Desktop only; the mobile bottom sheet is untouched.
 - **1.2.0** — first attempt at a shared right-column bar (insufficient: a nested pane could still scroll), plus a reliable file-tree hide.

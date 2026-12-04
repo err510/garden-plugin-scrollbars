@@ -1,7 +1,7 @@
 {
   "id": "theme-scrollbars",
   "name": "Theme Scrollbars",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "Hides the garden's scrollbars by default and draws them in the theme's own colours when enabled. No reserved gutter.",
   "author": "err510",
   "slots": {
@@ -15,20 +15,6 @@
       "type": "select",
       "options": ["hidden", "hover", "always"],
       "default": "hidden"
-    },
-    {
-      "key": "thickness",
-      "name": "Scrollbar width (px)",
-      "description": "Thickness when scrollbars are shown. 8 to 12 suits most themes. Ignored while hidden.",
-      "type": "number",
-      "default": 10
-    },
-    {
-      "key": "accentOnDrag",
-      "name": "Accent colour while dragging",
-      "description": "Tint the scrollbar with the theme accent colour while it is being dragged.",
-      "type": "boolean",
-      "default": true
     }
   ],
   "noteSettings": ["dgNoThemeScrollbars"]
