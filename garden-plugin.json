@@ -1,0 +1,42 @@
+{
+  "id": "theme-scrollbars",
+  "name": "Theme Scrollbars",
+  "version": "1.0.0",
+  "description": "Scrollbars in the file tree, table of contents, sidebar, backlinks and search follow the active theme instead of the browser default.",
+  "author": "err510",
+  "slots": {
+    "common.head": "templates/style.njk"
+  },
+  "settings": [
+    {
+      "key": "thickness",
+      "name": "Scrollbar width (px)",
+      "description": "Thickness of the scrollbars. 8 to 12 suits most themes.",
+      "type": "number",
+      "default": 10
+    },
+    {
+      "key": "visibility",
+      "name": "When to show scrollbars",
+      "description": "Always keeps them visible. On hover hides them until the pointer enters the scrolling pane, which is closer to the macOS overlay feel.",
+      "type": "select",
+      "options": ["always", "hover"],
+      "default": "always"
+    },
+    {
+      "key": "accentOnDrag",
+      "name": "Accent colour while dragging",
+      "description": "Tint the scrollbar with the theme accent colour while it is being dragged.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "stableGutter",
+      "name": "Reserve space for the scrollbar",
+      "description": "Stops content from shifting sideways when a scrollbar appears. Costs a permanent blank strip in scrolling panes.",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "noteSettings": ["dgNoThemeScrollbars"]
+}
