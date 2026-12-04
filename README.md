@@ -52,7 +52,7 @@ File tree, sidebar, table of contents, backlinks, search panels, code blocks and
 - `hidden`: `scrollbar-width: none` plus `::-webkit-scrollbar { display: none }`, scoped to those panes — the page's own scrollbar is left alone.
 - `hover` / `always`: `scrollbar-width: thin` + `scrollbar-color`, for Firefox, Chrome 121+ and Safari 18.2+, with a `::-webkit-scrollbar` block behind `@supports not (scrollbar-color: red red)` for older engines. That path draws a rounded, inset thumb.
 
-Colours come from the theme's own variables — `--text-faint`, `--text-muted`, `--text-accent` — so it follows light/dark mode and community themes without extra configuration.
+Colour comes from the theme's own variables, so it follows light/dark mode and community themes without extra configuration. The thumb sits at the theme's border colour, softened: barely a shade off the pane behind it rather than a grey bar laid over the page. Hover steps one notch further; dragging uses the accent colour.
 
 Scroll chaining is contained (`overscroll-behavior: contain`), so reaching the end of the file tree no longer drags the whole page with it.
 
@@ -66,6 +66,7 @@ Install row → **Uninstall**, or delete `src/plugins/theme-scrollbars/`. The pl
 
 ## Changelog
 
+- **1.1.1** — the thumb is now a shade off the pane behind it (the theme's border colour, softened) instead of a mid-grey bar. Hover deepens it one notch.
 - **1.1.0** — scrollbars hidden by default, no reserved gutter. `visibility` gains a `hidden` mode and becomes the default; the `stableGutter` setting is gone.
 - **1.0.0** — first release.
 
