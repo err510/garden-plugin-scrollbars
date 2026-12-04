@@ -2,6 +2,8 @@
 
 A [Digital Garden](https://github.com/oleeskild/digitalgarden) plugin that gets the browser's scrollbars out of the way — hidden by default, drawn in the theme's own colours when you want them.
 
+<img width="295" height="800" alt="CleanShot 2026-12-04 at 18 06 02" src="https://github.com/user-attachments/assets/78749c8c-b9fe-46ee-91af-75005b324947" />
+
 Out of the box a garden leaves every scrollbar to the browser: the file tree gets `scrollbar-width: thin` but no colour, and the table of contents, sidebar, backlinks and search panes get the raw system scrollbar. On a dark theme that means a bright grey thumb and a pale track sitting on top of a near-black page — the one element that visibly belongs to another design.
 
 **Default behaviour: no scrollbar is drawn and no gutter is reserved.** Wheel, trackpad, touch and keyboard scrolling are untouched; the panes still scroll exactly as far as they did. If you would rather keep something on screen, switch `visibility` to `hover` or `always`.
