@@ -1,7 +1,7 @@
 {
   "id": "theme-scrollbars",
   "name": "Theme Scrollbars",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Hides the garden's scrollbars by default and draws them in the theme's own colours when enabled. No reserved gutter.",
   "author": "err510",
   "slots": {

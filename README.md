@@ -49,6 +49,10 @@ Turns the plugin off for that note's page.
 
 File tree, sidebar, table of contents, backlinks, search panels, code blocks and wide tables.
 
+The right column behaves as a single pane: with the local graph, table of contents and backlinks all switched on, the graph, TOC and backlinks scroll together on one bar instead of each growing its own.
+
+The file tree is targeted through `.filetree-wrapper` and every descendant (plus the older `.filetree` container), with `!important` on the hide rules — the template itself styles `.filetree-sidebar > .folder` at the same specificity, and an inner scroller was slipping through. If you need to bring a scrollbar back on some pane, your own rule in `src/site/styles/user/` needs `!important` to win.
+
 - `hidden`: `scrollbar-width: none` plus `::-webkit-scrollbar { display: none }`, scoped to those panes — the page's own scrollbar is left alone.
 - `hover` / `always`: `scrollbar-width: thin` + `scrollbar-color`, for Firefox, Chrome 121+ and Safari 18.2+, with a `::-webkit-scrollbar` block behind `@supports not (scrollbar-color: red red)` for older engines. That path draws a rounded, inset thumb.
 
@@ -66,6 +70,7 @@ Install row → **Uninstall**, or delete `src/plugins/theme-scrollbars/`. The pl
 
 ## Changelog
 
+- **1.2.0** — the right column is one scroll pane: local graph, TOC and backlinks share the sidebar bar instead of stacking three. The file tree's own scroller is now caught reliably in `hidden` mode (wrapper-wide selectors, `!important`, older `.filetree` markup included).
 - **1.1.1** — the thumb is now a shade off the pane behind it (the theme's border colour, softened) instead of a mid-grey bar. Hover deepens it one notch.
 - **1.1.0** — scrollbars hidden by default, no reserved gutter. `visibility` gains a `hidden` mode and becomes the default; the `stableGutter` setting is gone.
 - **1.0.0** — first release.

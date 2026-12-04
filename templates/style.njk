@@ -3,7 +3,7 @@
 {% set scrollWidth = pluginSettings.thickness | int(10) %}
 {% set activeColor = "var(--text-muted, #666)" if pluginSettings.accentOnDrag === false else "var(--text-accent, #4b7a43)" %}
 <style>
-  /* Theme Scrollbars v1.1.1
+  /* Theme Scrollbars v1.2.0
      https://github.com/err510/garden-plugin-theme-scrollbars
      Default: no scrollbar drawn, no gutter reserved. Wheel, trackpad, touch
      and keyboard scrolling keep working exactly as before.
@@ -21,9 +21,37 @@
     --dg-scroll-thumb-active: {{ activeColor | safe }};
   }
 
+  /* The right column scrolls as one: graph, table of contents and backlinks
+     share the sidebar-container bar instead of growing one each. */
+  .sidebar-container .toc-container,
+  .sidebar-container .backlink-list {
+    max-height: none;
+    overflow: visible;
+  }
+
   {% if mode === "hidden" %}
-  /* No bar, no reserved space. Scrolling itself is untouched. */
-  .filetree-sidebar > .folder,
+
+  /* File tree. Covers current markup (.filetree-wrapper > .filetree-sidebar >
+     .folder) and older gardens that still ship a .filetree container, so no
+     inner scroller is left behind. */
+  .filetree-wrapper,
+  .filetree-wrapper *,
+  .filetree,
+  .filetree * {
+    scrollbar-width: none !important;
+    overscroll-behavior: contain;
+  }
+
+  .filetree-wrapper::-webkit-scrollbar,
+  .filetree-wrapper *::-webkit-scrollbar,
+  .filetree::-webkit-scrollbar,
+  .filetree *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  /* Everything else that scrolls. */
   .sidebar-container,
   .toc-container,
   .backlink-list,
@@ -37,16 +65,15 @@
     overscroll-behavior: contain;
   }
 
-  :where(.filetree-sidebar > .folder,
-    .sidebar-container,
-    .toc-container,
-    .backlink-list,
-    .search-container,
-    .search-results-panel,
-    .search-preview-panel,
-    pre,
-    .table-wrapper,
-    .canvas-node-content)::-webkit-scrollbar {
+  .sidebar-container::-webkit-scrollbar,
+  .toc-container::-webkit-scrollbar,
+  .backlink-list::-webkit-scrollbar,
+  .search-container::-webkit-scrollbar,
+  .search-results-panel::-webkit-scrollbar,
+  .search-preview-panel::-webkit-scrollbar,
+  pre::-webkit-scrollbar,
+  .table-wrapper::-webkit-scrollbar,
+  .canvas-node-content::-webkit-scrollbar {
     display: none;
     width: 0;
     height: 0;
@@ -55,7 +82,8 @@
   {% else %}
 
   /* Standard properties: Firefox, Chrome 121+, Safari 18.2+ */
-  .filetree-sidebar > .folder,
+  .filetree-wrapper *,
+  .filetree *,
   .sidebar-container,
   .toc-container,
   .backlink-list,
@@ -74,7 +102,8 @@
   /* Invisible at rest, themed on hover. Classic scrollbar platforms reserve
      a thin strip for it; touch devices have no hover and keep it visible. */
   @media (hover: hover) {
-    .filetree-sidebar > .folder,
+    .filetree-wrapper *,
+    .filetree *,
     .sidebar-container,
     .toc-container,
     .backlink-list,
@@ -87,80 +116,139 @@
       scrollbar-color: transparent transparent;
     }
 
-    :where(.filetree-sidebar > .folder,
-      .sidebar-container,
-      .toc-container,
-      .backlink-list,
-      .search-container,
-      .search-results-panel,
-      .search-preview-panel,
-      pre,
-      .table-wrapper,
-      .canvas-node-content):hover {
+    .filetree-wrapper *:hover,
+    .filetree *:hover,
+    .sidebar-container:hover,
+    .toc-container:hover,
+    .backlink-list:hover,
+    .search-container:hover,
+    .search-results-panel:hover,
+    .search-preview-panel:hover,
+    pre:hover,
+    .table-wrapper:hover,
+    .canvas-node-content:hover {
       scrollbar-color: var(--dg-scroll-thumb-hover) transparent;
     }
   }
   {% else %}
-  :where(.filetree-sidebar > .folder,
-    .sidebar-container,
-    .toc-container,
-    .backlink-list,
-    .search-container,
-    .search-results-panel,
-    .search-preview-panel,
-    pre,
-    .table-wrapper,
-    .canvas-node-content):hover {
+  .filetree-wrapper *:hover,
+  .filetree *:hover,
+  .sidebar-container:hover,
+  .toc-container:hover,
+  .backlink-list:hover,
+  .search-container:hover,
+  .search-results-panel:hover,
+  .search-preview-panel:hover,
+  pre:hover,
+  .table-wrapper:hover,
+  .canvas-node-content:hover {
     scrollbar-color: var(--dg-scroll-thumb-hover) transparent;
   }
   {% endif %}
 
   /* WebKit fallback for browsers without scrollbar-color. Rounded, inset thumb. */
   @supports not (scrollbar-color: red red) {
-    ::-webkit-scrollbar {
+    .filetree-wrapper *::-webkit-scrollbar,
+    .filetree *::-webkit-scrollbar,
+    .sidebar-container::-webkit-scrollbar,
+    .toc-container::-webkit-scrollbar,
+    .backlink-list::-webkit-scrollbar,
+    .search-container::-webkit-scrollbar,
+    .search-results-panel::-webkit-scrollbar,
+    .search-preview-panel::-webkit-scrollbar,
+    pre::-webkit-scrollbar,
+    .table-wrapper::-webkit-scrollbar,
+    .canvas-node-content::-webkit-scrollbar {
       width: var(--dg-scroll-size);
       height: var(--dg-scroll-size);
     }
 
-    ::-webkit-scrollbar-track {
+    .filetree-wrapper *::-webkit-scrollbar-track,
+    .filetree *::-webkit-scrollbar-track,
+    .sidebar-container::-webkit-scrollbar-track,
+    .toc-container::-webkit-scrollbar-track,
+    .backlink-list::-webkit-scrollbar-track,
+    .search-container::-webkit-scrollbar-track,
+    .search-results-panel::-webkit-scrollbar-track,
+    .search-preview-panel::-webkit-scrollbar-track,
+    pre::-webkit-scrollbar-track,
+    .table-wrapper::-webkit-scrollbar-track,
+    .canvas-node-content::-webkit-scrollbar-track {
       background: transparent;
     }
 
-    ::-webkit-scrollbar-thumb {
+    .filetree-wrapper *::-webkit-scrollbar-thumb,
+    .filetree *::-webkit-scrollbar-thumb,
+    .sidebar-container::-webkit-scrollbar-thumb,
+    .toc-container::-webkit-scrollbar-thumb,
+    .backlink-list::-webkit-scrollbar-thumb,
+    .search-container::-webkit-scrollbar-thumb,
+    .search-results-panel::-webkit-scrollbar-thumb,
+    .search-preview-panel::-webkit-scrollbar-thumb,
+    pre::-webkit-scrollbar-thumb,
+    .table-wrapper::-webkit-scrollbar-thumb,
+    .canvas-node-content::-webkit-scrollbar-thumb {
       background-color: var(--dg-scroll-thumb);
       border: 2px solid transparent;
       border-radius: 999px;
       background-clip: content-box;
     }
 
-    ::-webkit-scrollbar-thumb:hover {
+    .filetree-wrapper *::-webkit-scrollbar-thumb:hover,
+    .filetree *::-webkit-scrollbar-thumb:hover,
+    .sidebar-container::-webkit-scrollbar-thumb:hover,
+    .toc-container::-webkit-scrollbar-thumb:hover,
+    .backlink-list::-webkit-scrollbar-thumb:hover,
+    .search-container::-webkit-scrollbar-thumb:hover,
+    .search-results-panel::-webkit-scrollbar-thumb:hover,
+    .search-preview-panel::-webkit-scrollbar-thumb:hover,
+    pre::-webkit-scrollbar-thumb:hover,
+    .table-wrapper::-webkit-scrollbar-thumb:hover,
+    .canvas-node-content::-webkit-scrollbar-thumb:hover {
       background-color: var(--dg-scroll-thumb-hover);
     }
 
-    ::-webkit-scrollbar-thumb:active {
+    .filetree-wrapper *::-webkit-scrollbar-thumb:active,
+    .filetree *::-webkit-scrollbar-thumb:active,
+    .sidebar-container::-webkit-scrollbar-thumb:active,
+    .toc-container::-webkit-scrollbar-thumb:active,
+    .backlink-list::-webkit-scrollbar-thumb:active,
+    .search-container::-webkit-scrollbar-thumb:active,
+    .search-results-panel::-webkit-scrollbar-thumb:active,
+    .search-preview-panel::-webkit-scrollbar-thumb:active,
+    pre::-webkit-scrollbar-thumb:active,
+    .table-wrapper::-webkit-scrollbar-thumb:active,
+    .canvas-node-content::-webkit-scrollbar-thumb:active {
       background-color: var(--dg-scroll-thumb-active);
-    }
-
-    ::-webkit-scrollbar-corner {
-      background: transparent;
     }
 
     {% if mode === "hover" %}
     @media (hover: hover) {
-      ::-webkit-scrollbar-thumb {
+      .filetree-wrapper *::-webkit-scrollbar-thumb,
+      .filetree *::-webkit-scrollbar-thumb,
+      .sidebar-container::-webkit-scrollbar-thumb,
+      .toc-container::-webkit-scrollbar-thumb,
+      .backlink-list::-webkit-scrollbar-thumb,
+      .search-container::-webkit-scrollbar-thumb,
+      .search-results-panel::-webkit-scrollbar-thumb,
+      .search-preview-panel::-webkit-scrollbar-thumb,
+      pre::-webkit-scrollbar-thumb,
+      .table-wrapper::-webkit-scrollbar-thumb,
+      .canvas-node-content::-webkit-scrollbar-thumb {
         background-color: transparent;
       }
 
-      :where(.filetree-sidebar > .folder,
-        .sidebar-container,
-        .toc-container,
-        .backlink-list,
-        .search-container,
-        .search-results-panel,
-        .search-preview-panel,
-        pre,
-        .table-wrapper,
-        .canvas-node-content):hover::-webkit-scrollbar-thumb {
+      .filetree-wrapper *:hover::-webkit-scrollbar-thumb,
+      .filetree *:hover::-webkit-scrollbar-thumb,
+      .sidebar-container:hover::-webkit-scrollbar-thumb,
+      .toc-container:hover::-webkit-scrollbar-thumb,
+      .backlink-list:hover::-webkit-scrollbar-thumb,
+      .search-container:hover::-webkit-scrollbar-thumb,
+      .search-results-panel:hover::-webkit-scrollbar-thumb,
+      .search-preview-panel:hover::-webkit-scrollbar-thumb,
+      pre:hover::-webkit-scrollbar-thumb,
+      .table-wrapper:hover::-webkit-scrollbar-thumb,
+      .canvas-node-content:hover::-webkit-scrollbar-thumb {
         background-color: var(--dg-scroll-thumb-hover);
       }
     }
