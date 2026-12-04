@@ -58,7 +58,7 @@ The file tree is targeted through `.filetree-wrapper` and every descendant (plus
 
 Colour comes from the theme's own variables, so it follows light/dark mode and community themes without extra configuration. The thumb sits at the theme's border colour, softened: barely a shade off the pane behind it rather than a grey bar laid over the page. Hover steps one notch further; dragging uses the accent colour.
 
-Scroll chaining is contained (`overscroll-behavior: contain`), so reaching the end of the file tree no longer drags the whole page with it.
+Scroll chaining is contained on the two real scrollers — the right column and the file tree — so neither drags the whole page with it when you hit its end. It is deliberately *not* set on the panes inside them: a pane that cannot scroll but still counts as a scroll container swallows the wheel at its own edge, which is what makes a TOC feel dead under the pointer.
 
 ## Worth knowing
 
@@ -70,6 +70,7 @@ Install row → **Uninstall**, or delete `src/plugins/theme-scrollbars/`. The pl
 
 ## Changelog
 
+- **1.4.0** — the wheel works everywhere over the right column. `overscroll-behavior: contain` is now only on the column and the file tree; the panes inside never scroll, so none of them can trap the wheel. The TOC and backlinks are flattened at every width, not just on desktop, which also fixes the 1001–1400px case where the template's own sidebar nesting differs.
 - **1.3.0** — the right column scrolls as one list. `.sidebar` becomes the scroller and every nested pane (`sidebar-container`, `toc`, `toc-container`, `backlinks`, `backlink-list`) is flattened, so the table of contents no longer keeps a bar of its own. Desktop only; the mobile bottom sheet is untouched.
 - **1.2.0** — first attempt at a shared right-column bar (insufficient: a nested pane could still scroll), plus a reliable file-tree hide.
 - **1.1.1** — the thumb is now a shade off the pane behind it (the theme's border colour, softened) instead of a mid-grey bar. Hover deepens it one notch.

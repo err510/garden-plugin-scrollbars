@@ -3,7 +3,7 @@
 {% set scrollWidth = pluginSettings.thickness | int(10) %}
 {% set activeColor = "var(--text-muted, #666)" if pluginSettings.accentOnDrag === false else "var(--text-accent, #4b7a43)" %}
 <style>
-  /* Theme Scrollbars v1.3.0
+  /* Theme Scrollbars v1.4.0
      https://github.com/err510/garden-plugin-theme-scrollbars
      Default: no scrollbar drawn, no gutter reserved. Wheel, trackpad, touch
      and keyboard scrolling keep working exactly as before.
@@ -21,10 +21,24 @@
     --dg-scroll-thumb-active: {{ activeColor | safe }};
   }
 
-  /* Right column: graph, table of contents and backlinks flow as one list and
-     scroll on the sidebar's single bar, top to bottom. Every pane that used to
-     keep a bar of its own is flattened here. Desktop layout only: below 1401px
-     the sidebar is a bottom sheet that already scrolls as a whole. */
+  /* ------------------------------------------------------------------
+     Right column: graph, table of contents and backlinks flow as one
+     list and scroll on the column's single bar, top to bottom.
+
+     The panes inside never scroll on their own. That matters twice over:
+     a pane that cannot scroll but still counts as a scroll container will
+     swallow the wheel at its own edge, which is what made the TOC feel
+     dead under the pointer.
+     ------------------------------------------------------------------ */
+  .toc,
+  .toc-container,
+  .backlinks,
+  .backlink-list {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
   @media (min-width: 1401px) {
     .sidebar {
       height: auto !important;
@@ -33,11 +47,7 @@
       overscroll-behavior: contain;
     }
 
-    .sidebar-container,
-    .sidebar .toc,
-    .sidebar .toc-container,
-    .sidebar .backlinks,
-    .sidebar .backlink-list {
+    .sidebar-container {
       height: auto !important;
       max-height: none !important;
       overflow: visible !important;
@@ -54,7 +64,6 @@
   .filetree,
   .filetree * {
     scrollbar-width: none !important;
-    overscroll-behavior: contain;
   }
 
   .filetree-wrapper::-webkit-scrollbar,
@@ -66,7 +75,8 @@
     height: 0 !important;
   }
 
-  /* Everything else that scrolls. */
+  /* Everything else that scrolls. No overscroll-behavior here: it is kept for
+     the column and the file tree only, so no pane can swallow the wheel. */
   .sidebar,
   .sidebar-container,
   .toc,
@@ -80,7 +90,6 @@
   .table-wrapper,
   .canvas-node-content {
     scrollbar-width: none;
-    overscroll-behavior: contain;
   }
 
   .sidebar::-webkit-scrollbar,
@@ -119,7 +128,6 @@
   .canvas-node-content {
     scrollbar-width: thin;
     scrollbar-color: var(--dg-scroll-thumb) transparent;
-    overscroll-behavior: contain;
   }
 
   {% if mode === "hover" %}
