@@ -1,10 +1,12 @@
 # Theme Scrollbars
 
-A [Digital Garden](https://github.com/oleeskild/digitalgarden) plugin that paints the garden's scrollbars with the active theme's own colours.
+A [Digital Garden](https://github.com/oleeskild/digitalgarden) plugin that gets the browser's scrollbars out of the way — hidden by default, drawn in the theme's own colours when you want them.
 
 Out of the box a garden leaves every scrollbar to the browser: the file tree gets `scrollbar-width: thin` but no colour, and the table of contents, sidebar, backlinks and search panes get the raw system scrollbar. On a dark theme that means a bright grey thumb and a pale track sitting on top of a near-black page — the one element that visibly belongs to another design.
 
-Theme Scrollbars fixes that and nothing else. It is CSS only: no scripts, no build hooks, no network calls.
+**Default behaviour: no scrollbar is drawn and no gutter is reserved.** Wheel, trackpad, touch and keyboard scrolling are untouched; the panes still scroll exactly as far as they did. If you would rather keep something on screen, switch `visibility` to `hover` or `always`.
+
+CSS only: no scripts, no build hooks, no network calls.
 
 ## Install
 
@@ -22,14 +24,15 @@ git add . && git commit -m "Install theme-scrollbars" && git push
 
 | Key | Name | Default |
 | --- | --- | --- |
-| `thickness` | Scrollbar width (px) | `10` |
-| `visibility` | When to show scrollbars: `always` / `hover` | `always` |
+| `visibility` | When to show scrollbars: `hidden` / `hover` / `always` | `hidden` |
+| `thickness` | Scrollbar width (px), used when shown | `10` |
 | `accentOnDrag` | Accent colour while dragging | `true` |
-| `stableGutter` | Reserve space for the scrollbar | `false` |
 
-`hover` hides the bar until the pointer enters the scrolling pane, closest to the macOS overlay feel. Touch devices have no hover state and keep the always-visible bar.
+- **`hidden`** — nothing is drawn and no space is reserved. Scrollbars are gone, scrolling is not.
+- **`hover`** — invisible at rest, themed bar appears while the pointer is inside the pane. Closest to the macOS overlay feel, but on platforms with classic scrollbars a thin strip stays reserved.
+- **`always`** — a themed bar is visible all the time.
 
-`stableGutter` stops content from shifting sideways the moment a scrollbar appears; it costs a permanent blank strip in the scrolling panes.
+There is no `scrollbar-gutter` option: this plugin never reserves space.
 
 ## Per-note switch
 
@@ -44,18 +47,27 @@ Turns the plugin off for that note's page.
 
 ## What it covers
 
-File tree, sidebar, table of contents, backlinks, search panels, code blocks and wide tables. Colours come from the theme's own variables — `--text-faint`, `--text-muted`, `--text-accent` — so it follows light/dark mode and community themes without extra configuration.
+File tree, sidebar, table of contents, backlinks, search panels, code blocks and wide tables.
 
-Two implementations ship together:
+- `hidden`: `scrollbar-width: none` plus `::-webkit-scrollbar { display: none }`, scoped to those panes — the page's own scrollbar is left alone.
+- `hover` / `always`: `scrollbar-width: thin` + `scrollbar-color`, for Firefox, Chrome 121+ and Safari 18.2+, with a `::-webkit-scrollbar` block behind `@supports not (scrollbar-color: red red)` for older engines. That path draws a rounded, inset thumb.
 
-- `scrollbar-width: thin` + `scrollbar-color`, for Firefox, Chrome 121+ and Safari 18.2+;
-- a `::-webkit-scrollbar` block behind `@supports not (scrollbar-color: red red)`, for older engines. That path draws a rounded, inset thumb.
+Colours come from the theme's own variables — `--text-faint`, `--text-muted`, `--text-accent` — so it follows light/dark mode and community themes without extra configuration.
 
 Scroll chaining is contained (`overscroll-behavior: contain`), so reaching the end of the file tree no longer drags the whole page with it.
+
+## Worth knowing
+
+With `hidden`, a mouse user has no rail to drag — they scroll the pane with the wheel. If that matters for your readers, use `hover`: the bar appears as soon as the pointer enters the pane, so dragging is still available.
 
 ## Uninstall
 
 Install row → **Uninstall**, or delete `src/plugins/theme-scrollbars/`. The plugin injects a single `<style>` element into `<head>`; nothing else is written.
+
+## Changelog
+
+- **1.1.0** — scrollbars hidden by default, no reserved gutter. `visibility` gains a `hidden` mode and becomes the default; the `stableGutter` setting is gone.
+- **1.0.0** — first release.
 
 ## License
 

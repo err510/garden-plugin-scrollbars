@@ -1,27 +1,27 @@
 {
   "id": "theme-scrollbars",
   "name": "Theme Scrollbars",
-  "version": "1.0.0",
-  "description": "Scrollbars in the file tree, table of contents, sidebar, backlinks and search follow the active theme instead of the browser default.",
+  "version": "1.1.0",
+  "description": "Hides the garden's scrollbars by default and draws them in the theme's own colours when enabled. No reserved gutter.",
   "author": "err510",
   "slots": {
     "common.head": "templates/style.njk"
   },
   "settings": [
     {
-      "key": "thickness",
-      "name": "Scrollbar width (px)",
-      "description": "Thickness of the scrollbars. 8 to 12 suits most themes.",
-      "type": "number",
-      "default": 10
-    },
-    {
       "key": "visibility",
       "name": "When to show scrollbars",
-      "description": "Always keeps them visible. On hover hides them until the pointer enters the scrolling pane, which is closer to the macOS overlay feel.",
+      "description": "hidden draws no scrollbar and reserves no space (default). hover shows a themed bar only while the pointer is inside the pane. always keeps a themed bar visible.",
       "type": "select",
-      "options": ["always", "hover"],
-      "default": "always"
+      "options": ["hidden", "hover", "always"],
+      "default": "hidden"
+    },
+    {
+      "key": "thickness",
+      "name": "Scrollbar width (px)",
+      "description": "Thickness when scrollbars are shown. 8 to 12 suits most themes. Ignored while hidden.",
+      "type": "number",
+      "default": 10
     },
     {
       "key": "accentOnDrag",
@@ -29,13 +29,6 @@
       "description": "Tint the scrollbar with the theme accent colour while it is being dragged.",
       "type": "boolean",
       "default": true
-    },
-    {
-      "key": "stableGutter",
-      "name": "Reserve space for the scrollbar",
-      "description": "Stops content from shifting sideways when a scrollbar appears. Costs a permanent blank strip in scrolling panes.",
-      "type": "boolean",
-      "default": false
     }
   ],
   "noteSettings": ["dgNoThemeScrollbars"]

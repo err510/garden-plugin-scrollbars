@@ -1,10 +1,12 @@
 {% if settings.dgNoThemeScrollbars !== true %}
+{% set mode = pluginSettings.visibility | default("hidden") %}
 {% set scrollWidth = pluginSettings.thickness | int(10) %}
 {% set activeColor = "var(--text-muted, #666)" if pluginSettings.accentOnDrag === false else "var(--text-accent, #4b7a43)" %}
 <style>
-  /* Theme Scrollbars v1.0.0
+  /* Theme Scrollbars v1.1.0
      https://github.com/err510/garden-plugin-theme-scrollbars
-     Paints the garden's scrollbars with the active theme's own colours.
+     Default: no scrollbar drawn, no gutter reserved. Wheel, trackpad, touch
+     and keyboard scrolling keep working exactly as before.
      Opt a single note out with "dgNoThemeScrollbars: true" in frontmatter. */
 
   :root {
@@ -15,6 +17,39 @@
     --dg-scroll-thumb-hover: color-mix(in srgb, var(--text-muted, #666) 85%, transparent);
     --dg-scroll-thumb-active: {{ activeColor | safe }};
   }
+
+  {% if mode === "hidden" %}
+  /* No bar, no reserved space. Scrolling itself is untouched. */
+  .filetree-sidebar > .folder,
+  .sidebar-container,
+  .toc-container,
+  .backlink-list,
+  .search-container,
+  .search-results-panel,
+  .search-preview-panel,
+  pre,
+  .table-wrapper,
+  .canvas-node-content {
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  :where(.filetree-sidebar > .folder,
+    .sidebar-container,
+    .toc-container,
+    .backlink-list,
+    .search-container,
+    .search-results-panel,
+    .search-preview-panel,
+    pre,
+    .table-wrapper,
+    .canvas-node-content)::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  {% else %}
 
   /* Standard properties: Firefox, Chrome 121+, Safari 18.2+ */
   .filetree-sidebar > .folder,
@@ -32,9 +67,9 @@
     overscroll-behavior: contain;
   }
 
-  {% if pluginSettings.visibility === "hover" %}
-  /* Hidden until the pane is hovered. Touch devices have no hover state,
-     so they keep the always-visible scrollbar. */
+  {% if mode === "hover" %}
+  /* Invisible at rest, themed on hover. Classic scrollbar platforms reserve
+     a thin strip for it; touch devices have no hover and keep it visible. */
   @media (hover: hover) {
     .filetree-sidebar > .folder,
     .sidebar-container,
@@ -107,7 +142,7 @@
       background: transparent;
     }
 
-    {% if pluginSettings.visibility === "hover" %}
+    {% if mode === "hover" %}
     @media (hover: hover) {
       ::-webkit-scrollbar-thumb {
         background-color: transparent;
@@ -127,16 +162,6 @@
       }
     }
     {% endif %}
-  }
-
-  {% if pluginSettings.stableGutter === true %}
-  @supports (scrollbar-gutter: stable) {
-    .filetree-sidebar > .folder,
-    .sidebar-container,
-    .toc-container,
-    .backlink-list {
-      scrollbar-gutter: stable;
-    }
   }
   {% endif %}
 </style>
