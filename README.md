@@ -49,7 +49,7 @@ Turns the plugin off for that note's page.
 
 File tree, sidebar, table of contents, backlinks, search panels, code blocks and wide tables.
 
-The right column behaves as a single pane: with the local graph, table of contents and backlinks all switched on, the graph, TOC and backlinks scroll together on one bar instead of each growing its own.
+The right column is a single pane on desktop: the local graph, table of contents and backlinks sit one after another and scroll together on the sidebar's own bar. The nested scrollers are flattened — `.sidebar-container`, `.sidebar .toc`, `.toc-container`, `.backlinks` and `.backlink-list` all lose their `max-height` and `overflow`, so nothing inside can grow a second bar. Below 1401px the sidebar becomes a bottom sheet that already scrolls as one, so it is left alone.
 
 The file tree is targeted through `.filetree-wrapper` and every descendant (plus the older `.filetree` container), with `!important` on the hide rules — the template itself styles `.filetree-sidebar > .folder` at the same specificity, and an inner scroller was slipping through. If you need to bring a scrollbar back on some pane, your own rule in `src/site/styles/user/` needs `!important` to win.
 
@@ -70,7 +70,8 @@ Install row → **Uninstall**, or delete `src/plugins/theme-scrollbars/`. The pl
 
 ## Changelog
 
-- **1.2.0** — the right column is one scroll pane: local graph, TOC and backlinks share the sidebar bar instead of stacking three. The file tree's own scroller is now caught reliably in `hidden` mode (wrapper-wide selectors, `!important`, older `.filetree` markup included).
+- **1.3.0** — the right column scrolls as one list. `.sidebar` becomes the scroller and every nested pane (`sidebar-container`, `toc`, `toc-container`, `backlinks`, `backlink-list`) is flattened, so the table of contents no longer keeps a bar of its own. Desktop only; the mobile bottom sheet is untouched.
+- **1.2.0** — first attempt at a shared right-column bar (insufficient: a nested pane could still scroll), plus a reliable file-tree hide.
 - **1.1.1** — the thumb is now a shade off the pane behind it (the theme's border colour, softened) instead of a mid-grey bar. Hover deepens it one notch.
 - **1.1.0** — scrollbars hidden by default, no reserved gutter. `visibility` gains a `hidden` mode and becomes the default; the `stableGutter` setting is gone.
 - **1.0.0** — first release.
